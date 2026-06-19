@@ -37,9 +37,8 @@ FREESOUND_API_KEY = <ta clé Freesound>
 
 En local : `cp .env.example .env` puis `vercel dev`.
 
-## ⚠️ Sécurité de la clé
+## Sécurité de la clé
 
-Une clé Freesound a été incluse comme repli dans `api/kiss.js` pour que la démo
-fonctionne immédiatement. Comme ce dépôt est public, **régénère cette clé**
-sur https://freesound.org/apiv2/apply/ et utilise la variable d'environnement
-`FREESOUND_API_KEY` à la place.
+La clé n'est **jamais** codée en dur : la fonction lit uniquement
+`process.env.FREESOUND_API_KEY`. Configure-la dans les variables
+d'environnement Vercel (ou `.env` en local).

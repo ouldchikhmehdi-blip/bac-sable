@@ -1,16 +1,18 @@
 // Fonction serverless (Vercel) : interroge l'API Freesound et renvoie
 // l'URL d'un aperçu MP3 de bisou. La clé reste côté serveur.
 //
-// Configure la clé via la variable d'environnement FREESOUND_API_KEY.
-// Le repli ci-dessous permet une démo immédiate — pense à la régénérer
-// sur https://freesound.org/apiv2/apply/ puisqu'elle est publique ici.
-const FREESOUND_API_KEY =
-  process.env.FREESOUND_API_KEY || "Xl3wwGvW5fEDtMlbKH9SQ97wbwCSlX0MPiQFoJWZ";
+// Configure la clé via la variable d'environnement FREESOUND_API_KEY
+// (obtenue sur https://freesound.org/apiv2/apply/).
+const FREESOUND_API_KEY = process.env.FREESOUND_API_KEY;
 
 const SEARCH_URL = "https://freesound.org/apiv2/search/text/";
 
 export default async function handler(req, res) {
   try {
+    if (!FREESOUND_API_KEY) {
+      res.status(500).json({ error: "FREESOUND_API_KEY non configurée" });
+      return;
+    }
     const params = new URLSearchParams({
       query: "kiss",
       filter: "duration:[0.2 TO 3]",
