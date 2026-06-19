@@ -1,0 +1,10 @@
+{
+  "name": "bac-sable-bisou",
+  "version": "1.0.0",
+  "description": "Site web qui joue un son de bisou via l'API Freesound et une fonction serverless",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev"
+  }
+}

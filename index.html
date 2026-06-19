@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💋 Bisou Sonore</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <h1>Envoie un bisou&nbsp;💋</h1>
+    <p class="subtitle">Clique sur le cœur pour entendre un bisou aléatoire.</p>
+
+    <button id="kissBtn" aria-label="Jouer un bisou">
+      <span class="heart">❤️</span>
+    </button>
+
+    <p id="status" class="status" role="status">Prêt&nbsp;!</p>
+    <p id="credit" class="credit"></p>
+  </main>
+
+  <audio id="player" preload="none"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
