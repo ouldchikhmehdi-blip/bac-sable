@@ -2,6 +2,7 @@ const btn = document.getElementById("kissBtn");
 const player = document.getElementById("player");
 const status = document.getElementById("status");
 const credit = document.getElementById("credit");
+const portrait = document.querySelector(".portrait");
 
 let loading = false;
 
@@ -21,11 +22,13 @@ btn.addEventListener("click", async () => {
     await player.play();
 
     btn.classList.remove("playing");
+    portrait.classList.remove("kissed");
     // force le redéclenchement de l'animation
     void btn.offsetWidth;
     btn.classList.add("playing");
+    portrait.classList.add("kissed");
 
-    status.textContent = "💋 Muah !";
+    status.textContent = "💋 Muah, Manu !";
     if (data.name && data.url) {
       credit.innerHTML =
         `« ${data.name} » par ${data.username || "?"} — ` +
