@@ -134,59 +134,39 @@ async function playKiss(btn, index) {
   }
 }
 
-// Bruit de prout synthétisé avec le Web Audio API (aucun fichier requis).
-let audioCtx;
+// Bruit de prout : le mieux noté de Freesound (récupéré via /api/prout).
+let proutSound = null; // mémorisé après le 1er chargement pour des clics instantanés
 
-function playProut(btn) {
+async function playProut(btn) {
   bumpCounter();
   credit.innerHTML = "";
 
   try {
-    audioCtx =
-      audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-    const ctx = audioCtx;
-    if (ctx.state === "suspended") ctx.resume();
+    if (!proutSound || !proutSound.preview) {
+      statusEl.textContent = "Recherche du meilleur prout…";
+      const res = await fetch("/api/prout");
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      proutSound = await res.json();
+    }
 
-    const now = ctx.currentTime;
-    const dur = 0.55;
+    player.src = proutSound.preview;
+    await player.play();
 
-    // Oscillateur grave qui descend en fréquence : le "pfffrt".
-    const osc = ctx.createOscillator();
-    osc.type = "sawtooth";
-    osc.frequency.setValueAtTime(130, now);
-    osc.frequency.exponentialRampToValueAtTime(45, now + dur);
+    // Mêmes animations qu'un bisou, mais sans le 💋 sur le portrait.
+    document
+      .querySelectorAll(".heart-btn.playing")
+      .forEach((b) => b.classList.remove("playing"));
+    void btn.offsetWidth; // force le redéclenchement de l'animation
+    btn.classList.add("playing");
 
-    // Vibrato rapide pour le côté flatulent.
-    const lfo = ctx.createOscillator();
-    lfo.frequency.setValueAtTime(20, now);
-    const lfoGain = ctx.createGain();
-    lfoGain.gain.setValueAtTime(40, now);
-    lfo.connect(lfoGain).connect(osc.frequency);
-
-    const filter = ctx.createBiquadFilter();
-    filter.type = "lowpass";
-    filter.frequency.setValueAtTime(900, now);
-
-    const gain = ctx.createGain();
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.6, now + 0.05);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-
-    osc.connect(filter).connect(gain).connect(ctx.destination);
-    osc.start(now);
-    lfo.start(now);
-    osc.stop(now + dur);
-    lfo.stop(now + dur);
+    statusEl.textContent = "💨 Prout !";
+    if (proutSound.name && proutSound.url) {
+      credit.innerHTML =
+        `« ${proutSound.name} » par ${proutSound.username || "?"} — ` +
+        `<a href="${proutSound.url}" target="_blank" rel="noopener">Freesound</a>`;
+    }
   } catch (err) {
     console.error(err);
+    statusEl.textContent = "Oups, impossible de jouer ce prout 😬";
   }
-
-  // Mêmes animations que pour un bisou.
-  document
-    .querySelectorAll(".heart-btn.playing")
-    .forEach((b) => b.classList.remove("playing"));
-  void btn.offsetWidth; // force le redéclenchement de l'animation
-  btn.classList.add("playing");
-
-  statusEl.textContent = "💨 Prout !";
 }
