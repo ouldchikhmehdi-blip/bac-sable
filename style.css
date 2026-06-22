@@ -134,3 +134,14 @@ h1 {
 }
 
 .credit a { color: var(--accent); }
+
+.counter {
+  margin: 0.75rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.counter strong {
+  font-size: 1.2rem;
+}
