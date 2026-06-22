@@ -80,20 +80,36 @@ h1 {
   opacity: 0.55;
 }
 
-#kissBtn {
+.invite {
+  margin: 0 0 1.25rem;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--accent);
+}
+
+.hearts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
+  margin: 0.5rem 0 0.25rem;
+}
+
+.heart-btn {
   border: none;
   background: transparent;
   cursor: pointer;
-  font-size: 6rem;
+  font-size: 3rem;
   line-height: 1;
+  padding: 0.25rem;
   transition: transform 0.15s ease;
   user-select: none;
 }
 
-#kissBtn:hover { transform: scale(1.08); }
-#kissBtn:active { transform: scale(0.92); }
+.heart-btn:hover { transform: scale(1.18) rotate(-6deg); }
+.heart-btn:active { transform: scale(0.9); }
 
-#kissBtn.playing .heart {
+.heart-btn.playing {
   animation: pop 0.5s ease;
 }
 

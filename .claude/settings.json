@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "defaultMode": "bypassPermissions",
+    "allow": [
+      "Bash(vercel whoami *)",
+      "Bash(vercel env ls *)",
+      "Bash(vercel project ls *)",
+      "Bash(vercel inspect *)"
+    ]
+  }
+}
